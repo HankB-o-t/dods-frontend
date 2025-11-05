@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1 class="mainTitle">Traductor</h1>
+    <div class="mainBox">
+      <input
+        type="text"
+        name="trinput"
+        id="trinput"
+        placeholder="Escribe"
+        class="inputTranslate"
+      />
+      <button id="translate" class="buttonTranslate">Traducir</button>
+      <br>
+      <h2 id="translated" class="translatedWord"></h2>
+    </div>
+    <script>
+      async function prueba(palabra) {
+        const res = await fetch(
+          `http://127.0.0.1:8000/api/${encodeURIComponent(palabra)}`
+        );
+        if (!res.ok) {
+          throw new Error(`Error HTTP: ${res.status}`);
+        }
+        return await res.text();
+      }
+
+      document
+        .getElementById("translate")
+        .addEventListener("click", async () => {
+          let word = document.getElementById("translated");
+          let box = document.getElementById("trinput");
+
+          const traduccion = await prueba(box.value.toLowerCase());
+          word.innerText = traduccion;
+        });
+    </script>
+  </body>
+</html>
